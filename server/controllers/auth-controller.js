@@ -1,91 +1,76 @@
+const bcrypt = require("bcryptjs");
 const User = require("../models/user-model");
+const isAdminEmail = require("../utils/is-admin-email");
 
-// *-------------------
-// Home Logic
-// *-------------------
-const home = async (req, res) => {
-  try {
-    res.status(200).json({ msg: "Welcome to our home page" });
-  } catch (error) {
-    console.error("Error in home route:", error);
-    res.status(500).json({ message: "Internal server error" });
-  }
+const home = (req, res) => {
+  res.status(200).json({ message: "HungerHelp API is ready." });
 };
 
-// *-------------------------------
-// User Registration Logic 📝
-// *-------------------------------
 const register = async (req, res) => {
   try {
-    console.log("Registration request data:", req.body);
-
-    const { username, email, phone, password, address, role } = req.body;
-
-    // Check if the email is already registered
-    const userExist = await User.findOne({ email });
-    if (userExist) {
-      return res.status(400).json({ msg: "Email already exists" });
+    const { username, email, phone, password, address, role: requestedRole } = req.body;
+    const normalizedEmail = email.toLowerCase();
+    if (isAdminEmail(normalizedEmail)) {
+      return res.status(403).json({ message: "Admin accounts must be provisioned by an administrator." });
+    }
+    const existingUser = await User.findOne({ email: normalizedEmail });
+    if (existingUser) {
+      return res.status(409).json({ message: "An account with this email already exists." });
     }
 
-    // Create the new user in the database
-    const userCreated = await User.create({
+    const user = await User.create({
       username,
-      email,
+      email: normalizedEmail,
       phone,
-      password, // Storing plain-text password for now
+      password,
       address,
-      role,
+      role: requestedRole,
     });
 
-    // Respond with success and generated token
-    res.status(201).json({
-      msg: "Registration Successful",
-      token: await userCreated.generateToken(),
-      userId: userCreated._id.toString(),
+    return res.status(201).json({
+      message: "Registration successful.",
+      token: await user.generateToken(),
+      userId: user._id.toString(),
+      username: user.username,
+      role: user.role,
     });
   } catch (error) {
-    console.error("Error during registration:", error);
-    res.status(500).json({ message: "Internal server error" });
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "An account with this email already exists." });
+    }
+    console.error("Registration failed:", error);
+    return res.status(500).json({ message: "Something went wrong. Please try again." });
   }
 };
 
-// *-------------------------------
-// User Login Logic 📝
-// *-------------------------------
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
-
-    // Find user by email
-    const userExist = await User.findOne({ email });
-    if (!userExist) {
-      return res.status(400).json({ message: "Invalid credentials" });
+    const user = await User.findOne({ email: email.toLowerCase() }).select("+password");
+    if (!user || !(await user.comparePassword(password))) {
+      return res.status(401).json({ message: "Invalid email or password." });
     }
 
-    console.log("Stored email in DB:", userExist.email);
-    console.log("Stored password in DB:", userExist.password);
-    console.log("Received password:", password);
-
-    // Compare the plain-text password
-    const isPasswordValid = password === userExist.password;
-    console.log("Password Match:", isPasswordValid);
-
-    if (isPasswordValid) {
-      const { role } = userExist; // Fetch the role from the user document
-
-      // Respond with the necessary data but no redirect info
-      res.status(200).json({
-        message: "Login Successful",
-        role: role,
-        token: await userExist.generateToken(),
-        userId: userExist._id.toString(),
-      });
-    } else {
-      res.status(401).json({ message: "Invalid email or password" });
+    if (!/^\$2[aby]\$/.test(user.password)) {
+      user.password = await bcrypt.hash(password, 12);
+      await user.save();
     }
+
+    if (user.role === "admin" && !isAdminEmail(user.email)) {
+      return res.status(403).json({ message: "This admin account is not currently authorized." });
+    }
+    const role = user.role;
+    return res.status(200).json({
+      message: "Welcome back.",
+      token: await user.generateToken(role),
+      userId: user._id.toString(),
+      username: user.username,
+      role,
+    });
   } catch (error) {
-    console.error("Error during login:", error);
-    res.status(500).json({ message: "Internal server error" });
-  }};
+    console.error("Login failed:", error);
+    return res.status(500).json({ message: "Something went wrong. Please try again." });
+  }
+};
 
 module.exports = { home, register, login };

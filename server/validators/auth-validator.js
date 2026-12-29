@@ -20,17 +20,17 @@ const signupSchema = z.object({
     .max(20, { message: "Phone must not be more than 20 characters" }),
   password: z
     .string({ required_error: "Password is required" })
-    .min(7, { message: "Password must be at least of 6 characters" })
-    .max(1024,  "Password can't be greater than 1024 characters" ),
-    address: z
+    .min(8, { message: "Password must be at least 8 characters" })
+    .max(1024, "Password can't be greater than 1024 characters"),
+  address: z
     .string({ required_error: "address is required" })
-    .min(7, { message: "Password must be at least of 6 characters" })
-    .max(1024, "Password can't be greater than 1024 characters"),
-    role: z
+    .trim()
+    .min(3, { message: "Address must be at least 3 characters" })
+    .max(255, "Address must not be more than 255 characters"),
+  role: z
     .string({ required_error: "role is required" })
-    .min(1, { message: "Password must be at least of 6 characters" })
-    .max(1024, "Password can't be greater than 1024 characters"),
-    
+    .toLowerCase()
+    .pipe(z.enum(["donor", "receiver"], { message: "Choose donor or receiver" })),
 });
 
 module.exports = signupSchema; 

@@ -1,352 +1,85 @@
+# HungerHelp
 
+HungerHelp connects food donors with local community organizations so good surplus food can reach people who need it.
 
-````md
-# 🍱 HungerHelp — Surplus Food Management System
+## What you can do
 
-HungerHelp is a full-stack web application designed to reduce food wastage by connecting people and organizations that have surplus food with those who need it.
+- Create donor or community-organization accounts.
+- Publish and manage food listings with pickup details.
+- Browse, claim and complete pickups as a receiver.
+- Search and sort available listings, view pickup locations on a map, and follow in-app updates.
+- Create, review, edit available, and remove food listings using an admin account restricted to an email allowlist.
+- Send a message to the HungerHelp team.
 
-The platform allows users to register, manage surplus food, search available food, and remove food once it has been collected.
+## Stack
 
----
+- Frontend: React, Vite and React Router
+- API: Node.js, Express and JWT
+- Data: MongoDB and Mongoose
+- Hosting: Vercel (frontend) and Render (API)
 
-## 🚀 Features
+## Run locally
 
-- 🔐 User Registration & Login
-- 👤 User Authentication using JWT
-- 📊 User Dashboard
-- 🍱 Add and Manage Surplus Food
-- 🔎 Search and Filter Food
-- 📦 View Available Food
-- ❌ Remove Food after Collection
-- ⚡ Real-time food availability updates
-- 📱 Responsive User Interface
-- 🔒 Secure Backend APIs
-- ☁️ Cloud Deployment using Render
+### API
 
----
+Create `server/.env` with:
 
-## 🔐 Demo Credentials
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET_KEY=use_a_long_random_secret
+CLIENT_URL=http://localhost:5173
+PORT=5000
+ADMIN_EMAILS=moderator@example.com
+ADMIN_BOOTSTRAP_EMAIL=moderator@example.com
+ADMIN_BOOTSTRAP_PASSWORD=use-a-unique-secret-at-least-12-characters
+```
 
-Use the following credentials to log in to the live demo:
+Then run:
 
-```text
-Email: santhosh1@gmail.com
-Password: santhosh
-````
-
-> **Note:** These credentials are intended only for demo/testing purposes. Do not use real or sensitive passwords in a public repository.
-
----
-
-## 🛠️ Technologies Used
+```sh
+cd server
+npm install
+npm run dev
+```
 
 ### Frontend
 
-* React.js
-* JavaScript
-* HTML5
-* CSS3
+Create `client/.env.local`:
 
-### Backend
-
-* Node.js
-* Express.js
-* REST API
-
-### Database
-
-* MongoDB
-
-### Authentication
-
-* JSON Web Token (JWT)
-
-### Deployment
-
-* Render
-
----
-
-## 📂 Project Structure
-
-```text
-HungerHelp/
-│
-├── client/
-│   ├── public/
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       ├── services/
-│       ├── App.jsx
-│       └── main.jsx
-│
-├── server/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   ├── config/
-│   └── server.js
-│
-├── README.md
-└── package.json
+```env
+VITE_API_URL=http://localhost:5000
 ```
 
----
+Then run:
 
-## ⚙️ Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/santhosh8919/HungerHelp.git
-```
-
-Navigate into the project:
-
-```bash
-cd HungerHelp
-```
-
----
-
-## 💻 Frontend Setup
-
-Navigate to the client folder:
-
-```bash
+```sh
 cd client
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-The frontend will run on the local development URL shown in your terminal.
+## Deploy
 
----
+Push the project to GitHub before connecting the providers.
 
-## 🖥️ Backend Setup
+### Render API
 
-Open another terminal and navigate to the server folder:
+1. Create a new Blueprint from the repository; Render uses the root `render.yaml`.
+2. Set `MONGODB_URI` and `JWT_SECRET_KEY` as secret environment variables.
+3. Set `ADMIN_EMAILS` to the admin email. For first-time setup, also set `ADMIN_BOOTSTRAP_EMAIL` to that same email and `ADMIN_BOOTSTRAP_PASSWORD` to a unique password of at least 12 characters. On startup, the API creates the admin account in the database from `MONGODB_URI`, or promotes an existing matching account. Remove the bootstrap email and password after the first successful startup; keep `ADMIN_EMAILS` configured. Public registration cannot create admin accounts.
+4. Use a temporary `CLIENT_URL` while the Vercel site is being created, then update it to the final Vercel HTTPS origin and redeploy.
+5. The API health check is at `/health`.
 
-```bash
-cd server
-```
+### Vercel frontend
 
-Install dependencies:
+1. Import the same GitHub repository and set **Root Directory** to `client`.
+2. Set `VITE_API_URL` to the Render API origin, without a trailing slash.
+3. Deploy, then update Render's `CLIENT_URL` to the Vercel site origin.
 
-```bash
-npm install
-```
+The frontend's `client/vercel.json` sends app routes to the Vite entry point. The API uses `CLIENT_URL` for credentialed CORS requests.
 
-Create a `.env` file:
+## Important
 
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-```
-
-Start the backend:
-
-```bash
-npm start
-```
-
-For development:
-
-```bash
-npm run dev
-```
-
----
-
-## 🔑 Environment Variables
-
-The following environment variables are required:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-```
-
-> Never upload your actual MongoDB connection string, JWT secret, API keys, or other private credentials to GitHub.
-
----
-
-## 📸 Screenshots
-
-### Login Page
-
-Add your login page screenshot here.
-
-```md
-![Login Page](screenshots/login.png)
-```
-
-### Dashboard
-
-Add your dashboard screenshot here.
-
-```md
-![Dashboard](screenshots/dashboard.png)
-```
-
-### Food Management
-
-Add your food management screenshot here.
-
-```md
-![Food Management](screenshots/food-management.png)
-```
-
----
-
-## 🌐 Live Demo
-
-**HungerHelp Live Application:**
-
-[http://surplus-food-management-client.onrender.com/](http://surplus-food-management-client.onrender.com/)
-
----
-
-## 🔗 GitHub Repository
-
-[https://github.com/santhosh8919/HungerHelp](https://github.com/santhosh8919/HungerHelp)
-
----
-
-## 🎯 Project Objective
-
-The main objective of HungerHelp is to provide a simple digital platform for managing surplus food and reducing unnecessary food wastage.
-
-The application helps users:
-
-1. Add information about surplus food.
-2. Make available food visible to other users.
-3. Search and filter available food.
-4. Manage food collection.
-5. Remove food once it is no longer available.
-
----
-
-## 🔄 Application Flow
-
-```text
-User
-  │
-  ▼
-Register / Login
-  │
-  ▼
-Dashboard
-  │
-  ├── Add Surplus Food
-  │
-  ├── View Available Food
-  │
-  ├── Search / Filter
-  │
-  └── Remove Collected Food
-  │
-  ▼
-MongoDB Database
-```
-
----
-
-## 🔒 Authentication
-
-HungerHelp uses JWT-based authentication.
-
-The authentication flow is:
-
-```text
-User Login
-    ↓
-Backend verifies credentials
-    ↓
-JWT Token Generated
-    ↓
-Token sent to Client
-    ↓
-Client uses Token for Protected APIs
-```
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-
-If you would like to contribute:
-
-```bash
-git fork
-```
-
-Create a new branch:
-
-```bash
-git checkout -b feature/new-feature
-```
-
-Make your changes and commit:
-
-```bash
-git add .
-git commit -m "Add new feature"
-```
-
-Push the changes:
-
-```bash
-git push origin feature/new-feature
-```
-
-Then create a Pull Request.
-
----
-
-## 👨‍💻 Author
-
-**Santhosh Mudavath**
-
-Computer Science Graduate
-Full-Stack Developer
-
-### GitHub
-
-[https://github.com/santhosh8919](https://github.com/santhosh8919)
-
-### Email
-
-[mudavathsanthosh883@gmail.com](mailto:mudavathsanthosh883@gmail.com)
-
----
-
-## ⭐ Support
-
-If you find this project useful, please consider giving the repository a ⭐ on GitHub.
-
----
-
-## 📄 License
-
-This project is created for educational and demonstration purposes.
-
-```
-
-**Important:** Since the GitHub repository is public, anyone can see `santhosh1@gmail.com / santhosh`. Make sure this is a **dummy/demo account**, not an account using your real password.
-```
+- Keep `.env` files and all database credentials and signing secrets out of Git.
+- Use a unique random `JWT_SECRET_KEY` and restrict MongoDB access to the application.
+- Existing accounts created before password hashing are upgraded to a bcrypt hash at their next successful login.

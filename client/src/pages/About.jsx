@@ -1,48 +1,42 @@
-// import { Navbar } from "../components/Navbar";
-import "./About.css";
-export const About = () =>{
-    return(<>
-       <section className="section-aboutus" >
-        <main>
-            <div className="container grid grid-two-cols">
-                {/* <div className="aboutus-image">
-                    <img src="/images/aboutus.png" alt="about us image"/>
-                </div> */}
-                <div className="about">
-                  <h2>About Us</h2>
-                    <p>Welcome to Surplus Food Management, a platform dedicated to reducing food waste and fighting hunger by connecting businesses with surplus food to charitable organizations. Our mission is simple but powerful: "No Food Should Go to Waste."</p>
-                    <p>We are a passionate team of innovators, food lovers, and problem-solvers who believe that surplus food can create meaningful impact when shared. By leveraging technology, data, and community partnerships, we strive to bridge the gap between surplus food producers and those in need.</p>
-                </div>
-            </div>
-            <div className='back'>
-      <div className="mission">
-        <h2>Our Mission</h2>
-        <p>
-          Our Mission is to reduce food waste by connecting food establishments with charitable organizations. We facilitate the redistribution of surplus food to those in need, addressing hunger while minimizing waste and promoting sustainability.
-        </p>
-        <p>
-          We aim to streamline food redistribution through technology, ensuring real-time communication between food establishments and charities. Our platform efficiently matches surplus food with charity needs, making the donation process quicker and more reliable.
-        </p>
-        <p>
-          By tracking the impact of food donations, we aim to raise awareness of food security. Our mission is to empower businesses to participate in reducing food waste and making a tangible difference.
-        </p>
+import { Link } from "react-router-dom";
+
+export const About = () => (
+  <>
+    <section className="section-pad">
+      <div className="container story-layout">
+        <div>
+          <span className="eyebrow">Why HungerHelp</span>
+          <h1 className="section-title">A better way to pass good food forward.</h1>
+          <p className="section-copy">
+            Every day, perfectly good food is left without a place to go while
+            neighbors and community kitchens are looking for support. HungerHelp
+            makes that connection easier, one local pickup at a time.
+          </p>
+          <Link className="button button-primary" to="/register">Join the community <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="contact-art">
+          <img src="/images/aboutus.png" alt="A community sharing food together" />
+        </div>
       </div>
-      <br /><br />
-      <div className="mission">
-        <h2>Our Vision</h2>
-        <p>
-          Our Vision is to create a world where surplus food is no longer wasted but redistributed to those in need, ensuring sustainability, reducing food insecurity, and promoting a balanced, compassionate global community.
-        </p>
-        <p>
-          We aim to be a leader in innovative food redistribution solutions, using technology to connect food establishments with charities in real-time. Our vision is to bridge gaps and optimize resources efficiently.
-        </p>
-        <p>
-          Through partnerships and innovation, we envision a future where food waste is minimized, hunger is alleviated, and communities thrive, driven by collaboration, compassion, and a commitment to sustainable practices.
-        </p>
+    </section>
+    <section className="section-pad" style={{ background: "#eef2e8" }}>
+      <div className="container info-grid">
+        <article className="card info-card">
+          <span className="food-mark" aria-hidden="true">🌱</span>
+          <h3>Less waste</h3>
+          <p>Good food should nourish people, not end up forgotten. Sharing starts with making it visible.</p>
+        </article>
+        <article className="card info-card">
+          <span className="food-mark" aria-hidden="true">💛</span>
+          <h3>More care</h3>
+          <p>Local donors and community organizations can make a meaningful difference together.</p>
+        </article>
+        <article className="card info-card">
+          <span className="food-mark" aria-hidden="true">🫶</span>
+          <h3>Stronger neighbors</h3>
+          <p>When sharing is simple, the whole community has one more way to show up for each other.</p>
+        </article>
       </div>
-      </div>
-        </main>
-       </section>
-    </>
-    );
-};
+    </section>
+  </>
+);
