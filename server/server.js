@@ -12,7 +12,7 @@ const adminRoute = require("./router/admin-router");
 const errorMiddleware = require("./middlewares/error-middleware");
 
 const corsOptions = {
-  origin: process.env.CLIENT_URL || "http://localhost:5173",
+  origin: (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/, ""),
   methods: "GET,POST,PUT,DELETE,PATCH,HEAD",
   credentials: true,
 };

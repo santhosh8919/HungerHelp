@@ -67,7 +67,7 @@ Push the project to GitHub before connecting the providers.
 1. Create a new Blueprint from the repository; Render uses the root `render.yaml`.
 2. Set `MONGODB_URI` and `JWT_SECRET_KEY` as secret environment variables.
 3. Set `ADMIN_EMAILS` to the admin email. For first-time setup, also set `ADMIN_BOOTSTRAP_EMAIL` to that same email and `ADMIN_BOOTSTRAP_PASSWORD` to a unique password of at least 12 characters. On startup, the API creates the admin account in the database from `MONGODB_URI`, or promotes an existing matching account. Remove the bootstrap email and password after the first successful startup; keep `ADMIN_EMAILS` configured. Public registration cannot create admin accounts.
-4. Use a temporary `CLIENT_URL` while the Vercel site is being created, then update it to the final Vercel HTTPS origin and redeploy.
+4. Use a temporary `CLIENT_URL` while the Vercel site is being created, then update it to the final Vercel HTTPS origin (without a trailing slash) and redeploy.
 5. The API health check is at `/health`.
 
 ### Vercel frontend
